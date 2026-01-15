@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classroom Scenario Simulator (Prototype)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Classroom Scenario Simulator</h1>
+      <p class="subtitle">Prototype • Decision-driven outcomes • Immediate feedback</p>
+    </div>
+    <div class="header-actions">
+      <button id="btnExport" class="btn secondary" title="Download a JSON log of this session">Export Log</button>
+      <button id="btnReset" class="btn danger" title="Clear current session">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card" aria-labelledby="setupTitle">
+      <h2 id="setupTitle">1) Choose a scenario</h2>
+      <div class="row">
+        <label for="scenarioSelect">Scenario</label>
+        <select id="scenarioSelect">
+          <option value="">Loading scenarios…</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="studentName">Trainee name (optional)</label>
+        <input id="studentName" type="text" placeholder="e.g., Joseph" />
+      </div>
+
+      <div class="row">
+        <button id="btnStart" class="btn primary" disabled>Start Scenario</button>
+      </div>
+
+      <div class="note">
+        <strong>Capstone note:</strong> Scenarios are loaded from <code>scenarios.json</code> (data-driven logic).
+        The app uses an internal event bus to track decisions and outcomes (event-driven architecture).
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="simTitle">
+      <h2 id="simTitle">2) Simulation</h2>
+
+      <div id="simEmpty" class="empty">
+        Select a scenario and click <strong>Start Scenario</strong>.
+      </div>
+
+      <div id="simLive" class="hidden">
+        <div class="pillbar">
+          <span class="pill" id="pillScenario">Scenario: —</span>
+          <span class="pill" id="pillStep">Step: —</span>
+          <span class="pill" id="pillScore">Score: 0</span>
+        </div>
+
+        <div class="prompt" id="promptText">—</div>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="feedback" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title">Feedback</div>
+          <div id="feedbackText">Make a decision to see immediate feedback.</div>
+        </div>
+
+        <div class="row split">
+          <button id="btnBack" class="btn secondary" disabled>Back</button>
+          <button id="btnEnd" class="btn danger">End Scenario</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle">3) Decision Log & Outcomes</h2>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Decisions Made</div>
+          <div class="metric-value" id="mDecisions">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Risk Level</div>
+          <div class="metric-value" id="mRisk">Low</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Outcome</div>
+          <div class="metric-value" id="mOutcome">—</div>
+        </div>
+      </div>
+
+      <div class="log" id="log"></div>
+
+      <div class="reflection">
+        <h3>Reflection Prompt</h3>
+        <p id="reflectionPrompt">Complete a scenario to generate a reflection prompt.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Prototype for SWE-520 capstone: scenario simulation + decision tracking + outcomes.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

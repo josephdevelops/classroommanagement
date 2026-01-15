@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "digital-citizenship",
+      "title": "Digital Citizenship: Off-task Chromebook Use",
+      "description": "A student is repeatedly switching tabs to games during a learning activity.",
+      "startStepId": "s1",
+      "reflectionPrompts": [
+        "What signals helped you distinguish a learning struggle from a behavior issue?",
+        "How did your decision balance accountability with relationship-building?",
+        "What would you change if you had to do this again with a different student?"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "prompt": "You notice a student repeatedly switching to a game site during a Chromebook activity. What do you do first?",
+          "choices": [
+            { "id": "c1", "text": "Quiet proximity + nonverbal redirect, then continue monitoring.", "scoreDelta": 2, "riskDelta": -1, "feedback": "Low disruption and preserves dignity while signaling expectations.", "nextStepId": "s2" },
+            { "id": "c2", "text": "Publicly call the student out to stop immediately.", "scoreDelta": -2, "riskDelta": 2, "feedback": "High risk of escalation and embarrassment; may harm classroom climate.", "nextStepId": "s2" },
+            { "id": "c3", "text": "Ignore it for now to keep the lesson moving.", "scoreDelta": -1, "riskDelta": 1, "feedback": "Off-task behavior often spreads if norms aren’t reinforced.", "nextStepId": "s2" }
+          ]
+        },
+        {
+          "id": "s2",
+          "prompt": "The student complies briefly, then returns to the game site within 2 minutes. Next step?",
+          "choices": [
+            { "id": "c4", "text": "Private check-in: ask what’s hard and restate the expectation.", "scoreDelta": 3, "riskDelta": -1, "feedback": "Combines support + clear boundary. Helps you diagnose the root cause.", "nextStepId": "s3" },
+            { "id": "c5", "text": "Immediately confiscate the Chromebook for the rest of class.", "scoreDelta": 0, "riskDelta": 1, "feedback": "Stops the behavior but may remove access to learning; consider proportionality.", "nextStepId": "s3" },
+            { "id": "c6", "text": "Send the student out of the room.", "scoreDelta": -2, "riskDelta": 3, "feedback": "Removes supervision and can turn a minor issue into a major one.", "nextStepId": "s3" }
+          ]
+        },
+        {
+          "id": "s3",
+          "prompt": "In the private check-in, the student says: “This is boring. I already know it.” What now?",
+          "choices": [
+            { "id": "c7", "text": "Offer a challenge task / extension aligned to the standard.", "scoreDelta": 3, "riskDelta": -1, "feedback": "Addresses motivation and keeps the student engaged with meaningful work.", "nextStepId": "__END__" },
+            { "id": "c8", "text": "Tell them: “Too bad—do it anyway,” and walk away.", "scoreDelta": -1, "riskDelta": 1, "feedback": "May comply short-term, but doesn’t address motivation or engagement.", "nextStepId": "__END__" },
+            { "id": "c9", "text": "Escalate to admin immediately for defiance.", "scoreDelta": -2, "riskDelta": 2, "feedback": "Escalation may be premature; document and apply classroom-level supports first.", "nextStepId": "__END__" }
+          ]
+        }
+      ],
+      "outcomes": [
+        { "minScore": 7, "label": "Strong Outcome", "summary": "You maintained expectations with minimal disruption and addressed motivation constructively." },
+        { "minScore": 3, "label": "Mixed Outcome", "summary": "You addressed the behavior, but missed opportunities to strengthen engagement or reduce risk." },
+        { "minScore": -999, "label": "Needs Improvement", "summary": "Your approach increased risk or reduced learning access; refine proportional responses and support." }
+      ]
+    },
+    {
+      "id": "group-work",
+      "title": "Group Work: Conflict and Unequal Participation",
+      "description": "A group task is derailed by conflict and one student refusing to work.",
+      "startStepId": "g1",
+      "reflectionPrompts": [
+        "How did you structure accountability so every student had a role?",
+        "What did you do to de-escalate conflict while keeping momentum?",
+        "How would you document and follow up to prevent repeat issues?"
+      ],
+      "steps": [
+        {
+          "id": "g1",
+          "prompt": "Two students argue during group work; another student sits back and refuses. Your first move?",
+          "choices": [
+            { "id": "gc1", "text": "Pause briefly: restate norms + assign roles (facilitator, recorder, presenter).", "scoreDelta": 3, "riskDelta": -1, "feedback": "Creates structure and resets expectations with clarity.", "nextStepId": "g2" },
+            { "id": "gc2", "text": "Tell them to “figure it out” and keep walking.", "scoreDelta": -1, "riskDelta": 1, "feedback": "Conflict often worsens without structure or accountability.", "nextStepId": "g2" },
+            { "id": "gc3", "text": "Separate the arguing students immediately with no follow-up.", "scoreDelta": 0, "riskDelta": 0, "feedback": "Stops the moment but may not resolve root cause or participation issues.", "nextStepId": "g2" }
+          ]
+        },
+        {
+          "id": "g2",
+          "prompt": "The disengaged student says: “I’m not doing this; they’re annoying.” What now?",
+          "choices": [
+            { "id": "gc4", "text": "Private micro-conference: validate feelings, give a specific role + time checkpoint.", "scoreDelta": 3, "riskDelta": -1, "feedback": "Keeps relationship intact and sets a concrete path to rejoin work.", "nextStepId": "g3" },
+            { "id": "gc5", "text": "Threaten consequences immediately (referral/points) in front of peers.", "scoreDelta": -2, "riskDelta": 2, "feedback": "Public threats can escalate and reduce cooperation.", "nextStepId": "g3" },
+            { "id": "gc6", "text": "Let them opt out; you’ll grade the others only.", "scoreDelta": -2, "riskDelta": 1, "feedback": "Undermines accountability and can create fairness issues.", "nextStepId": "g3" }
+          ]
+        },
+        {
+          "id": "g3",
+          "prompt": "The group finishes but complains the workload was unfair. How do you close it?",
+          "choices": [
+            { "id": "gc7", "text": "Use a quick peer/self-assessment + reflect on roles and norms for next time.", "scoreDelta": 2, "riskDelta": -1, "feedback": "Builds a feedback loop and improves future collaboration.", "nextStepId": "__END__" },
+            { "id": "gc8", "text": "Ignore the complaint to avoid drama.", "scoreDelta": -1, "riskDelta": 1, "feedback": "Unaddressed fairness concerns reduce buy-in for future group work.", "nextStepId": "__END__" },
+            { "id": "gc9", "text": "Punish the entire group for complaining.", "scoreDelta": -3, "riskDelta": 3, "feedback": "High risk; damages trust and classroom culture.", "nextStepId": "__END__" }
+          ]
+        }
+      ],
+      "outcomes": [
+        { "minScore": 7, "label": "Strong Outcome", "summary": "You used norms, roles, and feedback loops to improve collaboration and reduce conflict." },
+        { "minScore": 3, "label": "Mixed Outcome", "summary": "You stabilized the situation but missed opportunities for accountability or reflection." },
+        { "minScore": -999, "label": "Needs Improvement", "summary": "Conflict and fairness issues remained unresolved; improve structure and de-escalation." }
+      ]
+    }
+  ]
+}
